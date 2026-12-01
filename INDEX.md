@@ -2,12 +2,74 @@
 
 > Master catalogue of every proof artifact in this repository.
 > Complements `README.md` (which gives the high-level inventory + run
-> commands). Last regenerated: 2026-05-18.
+> commands). Last regenerated: 2026-11-30.
+
+## November 2026 Module-LWE assessment
+
+**Status. The published construction does not establish a practical break of
+Pulsar, Corona, or Quasar finality.** This assessment applies to the published
+algorithm and the source parameters below. Mainnet policy activation and live
+deployments require separate verification.
+
+| Component | Evidence and scope |
+|---|---|
+| Pulsar-44/65/87 | The signing output uses the FIPS 204 verifier and parameter sets. Paper 1 §12.5 gives a vacuous rounded-sample failure bound at the three current parameter sets. Lean also checks failure of Theorem C’s large-modulus condition. CIRG also finds that the published algorithm is far more expensive than prior attacks on these standards. Threshold key generation, signing transcripts, and the existing proof assumptions retain their separate assurance status. |
+| Corona | Ringtail-derived Module-LWE with ring degree 256, secret dimension 7, eight public rows, modulus `0x1000000004A01`, and a rounded group public key. Theorem C(c) covers some rounded samples, so rounding alone does not exclude it. This review does not establish its distribution and success hypotheses for Corona's live key-generation transcripts. The directly instantiated published filtration construction has the resource scale below. |
+| Quasar | `VerifyConsensusCert` derives required evidence from the configured policy. The hybrid checkpoint policy permits Pulsar or its ML-DSA rollup alternative. Strict Quasar requires Pulsar and Corona along with Beam. The two lattice signatures share a hardness family. Standalone FIPS 205 SLH-DSA is hash-based and outside this result, but Magnetar's threshold/proof track is unfinished and no Magnetar-based upgrade is recommended here. |
+
+[`Crypto.MLWE2026`](lean/Crypto/MLWE2026.lean) checks the integer arithmetic
+for the directly instantiated rounded-sample construction. Theorem 11.14(b)
+and Corollary 12.2 give the initial filtration query rank as secret dimension
+plus public sample count plus one. Remark 23.9 gives some second-stage sampling
+instances rank over the integers greater than `n^(52 * r^2)` within its stated
+algorithm, where `n` is ring degree and `r` is the filtration query rank. At
+degree 256 this bound is greater than `2^59904` for Pulsar-65 and `2^106496`
+for Corona and Pulsar-87. The same calculation reproduces Paper 1 §12.5's
+`2^10400` for ML-KEM-512. That value is a lattice dimension, not a
+quantum-operation count. CIRG separately discusses quantum-operation cost for
+the NIST standards, not Corona.
+The Lean proof also follows the formalization's prefix list encoding.
+An explicit sample contains at least one encoded bit per coordinate. The
+specified second-stage sample therefore exceeds a budget of `2^59898`
+64-bit words for Pulsar-65 and `2^106490` words for Corona. This bounds
+the explicit representation of that sample. Gate cost, optimized variants,
+and the schemes' concrete security levels require separate analysis.
+
+[`Crypto.MLWE2026Modulus`](lean/Crypto/MLWE2026Modulus.lean) proves
+a necessary condition for Theorem C at degree 256. The modulus must
+exceed `2^24 = 16777216`, even with the smallest allowed weight and
+ideal-count factor. The proof uses `10(ln 256 + 2) > 64` and the
+inequality `dm / (d+m) ≤ (d+m)/4`. All three Pulsar modes use the FIPS
+204 modulus 8380417, so direct application fails this hypothesis.
+Corona’s modulus exceeds that necessary floor. The resource bound above
+covers the explicit sampler representation if the cited call is reached.
+
+At fixed module rank, the reported quantum time has the form
+`2^O((log n)^2)` up to polynomial input factors. For an illustrative
+fixed leading coefficient `C`, doubling degree from 256 to 512 increases
+the exponent `C (log₂ n)^2` by `17C`. This illustrates the asymptotic
+form. It supplies no calibrated cost for either degree. ML-DSA keeps
+degree 256 and varies matrix dimensions across its standard parameter sets.
+
+[Anthropic Paper 1](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) · [CIRG assessment](https://cirg.org/statements/1/) · [NIST SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+
+### Abstract policy-upgrade model — not Magnetar readiness evidence
+
+[`Quasar.CapabilityUpgrade`](lean/Quasar/CapabilityUpgrade.lean) checks only an
+abstract epoch/policy-list model: a fresh policy ID activates at an epoch,
+previous checks are retained, and the illustrative Strict Quasar to Polaris
+Max rule requires the `magnetar` constructor after activation. It proves
+nothing about Magnetar's implementation, threshold security, or production
+readiness. Magnetar's own `PROOF-CLAIMS.md` reports no mechanized threshold
+proof, research-only THBS-SE, robust dealerless DKG not delivered, and open
+external-audit and cross-implementation checks. No Polaris Max deployment or
+upgrade is recommended by this assessment.
 
 ## Top-level standalone artifacts
 
 | Document | Source | PDF |
 |---|---|---|
+| Module-LWE quantum-algorithm assessment | `module-lwe-2026-assessment.tex` | `module-lwe-2026-assessment.pdf` |
 | Strict-PQ-finality without BLS | `pq-finality-no-bls.tex` | `pq-finality-no-bls.pdf` |
 | Quasar certificate soundness | `quasar-cert-soundness.tex` | `quasar-cert-soundness.pdf` |
 | Bootstrap recovery liveness + finality safety, incl. caught-up-by-acceptance (LP-304, layers 1–8) | `bootstrap-recovery-liveness-safety.tex` | `bootstrap-recovery-liveness-safety.pdf` |
@@ -197,5 +259,5 @@ Lean bridge + Jasmin CT gates for that primitive.
 **Document metadata**
 
 - Name: `INDEX.md`
-- Regenerated: 2026-05-18
+- Regenerated: 2026-11-30
 - Run `ls -1` from this directory to verify file lists against this catalogue.

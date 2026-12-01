@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Module-LWE Quantum-Algorithm Assessment\\
+{\large ML-KEM, ML-DSA, Pulsar, Corona, and Quasar}}
+\author{Lux Research\\Lux Industries, Inc.}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We assess the applicability of the published quasi-polynomial quantum
+construction to the lattice primitives used by Lux. Two arithmetic results are
+mechanized in Lean. First, the ML-KEM-512 specialization has a second-stage
+sampling-instance rank bound exceeding $2^{10400}$; this is a lattice
+dimension, not a quantum-operation count. Second, Theorem~C has a necessary
+large-modulus condition $q>2^{24}$ at degree 256, which the common FIPS~204
+modulus $8\,380\,417$ cannot satisfy. These facts obstruct direct
+instantiation of particular theorem guarantees; they are not independent
+proofs of security or impossibility results for all algorithm variants.
+Corona requires a separate distribution and success-hypothesis analysis. We
+also state the chain-wide deployment scope. No finished Magnetar threshold or
+proof track is claimed, and no live network configuration is asserted without
+a separate deployment check.
+\end{abstract}
+
+\section{Scope and assurance boundary}
+
+The sources are Anthropic's formal-math Paper~1 at the commit pinned in the
+bibliography (\S12.5, Theorem~11.14(b), Corollary~12.2, Theorem~C, and
+Remark~23.9), the
+CIRG initial assessment, FIPS~203/204/205, and the Lux parameter and policy
+sources cited below. The Lean artifacts are \texttt{Crypto.MLWE2026} and
+\texttt{Crypto.MLWE2026Modulus} in \texttt{luxfi/proofs}.
+
+The conclusion is deliberately narrow: \textbf{the published construction
+does not establish a practical break of ML-KEM, ML-DSA, Pulsar, Corona, or
+Quasar finality.} It does not follow that these systems are proved secure,
+that other attacks are excluded, or that every deployed configuration matches
+the source parameters reviewed here.
+
+\section{Sampler-rank arithmetic}
+
+Let $n$ be the ring degree, $d$ the secret dimension, and $m$ the public
+sample count. Theorem~11.14(b), inherited by Corollary~12.2, gives the initial
+Kannan-embedding filtration query module rank
+\begin{equation}
+  r=d+m+1.
+\end{equation}
+Remark~23.9 gives \emph{some second-stage sampling instances} rank over
+$\mathbb Z$ greater than $n^{52r^2}$ within the stated construction. At
+$n=256=2^8$, the base conversion checked in Lean is
+\begin{equation}
+  256^{52r^2}=2^{8\cdot52r^2}.
+\end{equation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Primitive & $d$ & $m$ & $r$ & Rank bound exceeds \\
+\midrule
+ML-KEM-512 & 2 & 2 & 5 & $2^{10400}$ \\
+ML-DSA-44 / Pulsar-44 & 4 & 4 & 9 & $2^{33696}$ \\
+ML-DSA-65 / Pulsar-65 & 5 & 6 & 12 & $2^{59904}$ \\
+ML-DSA-87 / Pulsar-87 & 7 & 8 & 16 & $2^{106496}$ \\
+Corona, direct instantiation & 7 & 8 & 16 & $2^{106496}$ \\
+\bottomrule
+\end{tabular}
+\caption{Concrete specializations of the published rank bound. The Corona row
+is a direct parameter substitution, not a proof of deployment applicability.}
+\end{table}
+
+For ML-KEM-512 specifically,
+\begin{equation}
+  256^{52\cdot5^2}=256^{1300}=(2^8)^{1300}=2^{10400}.
+\end{equation}
+The Lean theorem \texttt{mlKem512SamplerRankExponent} checks this exponent by
+computation, and \texttt{samplerRankThreshold} proves the generic base
+conversion. The number is a strict lower bound on the stated instances'
+\emph{lattice dimension over $\mathbb Z$}. It is not a gate count, running
+time, memory measurement, or security-level estimate.
+
+\subsection{Explicit-representation consequence}
+
+The formalization's prefix-list encoding uses at least one bit per coordinate.
+Consequently, if a reply has $D>2^E$ coordinates and a budget has at most
+$2^{E-6}$ 64-bit words, then
+\begin{equation}
+  64w\le 2^E<D\le \text{encoded bits}.
+\end{equation}
+The Lean theorem \texttt{samplerReplyExceedsWordBudget} proves the general
+arithmetic; the Pulsar-65 and Corona specializations use $E=59904$ and
+$E=106496$, respectively. This applies to the specified second-stage sample
+in the published explicit encoding, conditional on reaching that call. It
+does not bound compressed or implicit replies, optimized variants, or gate
+cost.
+
+\section{Theorem C's large-modulus hypothesis}
+
+Put $k=d+m$ and $t_0=10(\ln n+2)$. Theorem~C defines
+$\omega=\sigma_e/\sigma_s\ge1$ and an ideal-count factor $\theta_q\ge1$, and
+requires
+\begin{equation}
+  \theta_qt_0^k\le
+  \left(\frac{q}{\omega}\right)^{dm/k}.
+  \label{eq:large-modulus}
+\end{equation}
+The most favorable choice $\theta_q=\omega=1$ gives the necessary condition
+\begin{equation}
+  t_0^k\le q^{dm/k}
+  \quad\Longrightarrow\quad
+  q\ge t_0^{k^2/(dm)}.
+\end{equation}
+Since
+\begin{equation}
+  \frac{k^2}{dm}
+  =\frac{(d+m)^2}{dm}
+  =4+\frac{(d-m)^2}{dm}\ge4,
+\end{equation}
+and at $n=256$,
+\begin{equation}
+  t_0=10(\ln256+2)\approx75.45177>64=2^6,
+\end{equation}
+equation~\eqref{eq:large-modulus} necessarily requires
+\begin{equation}
+  q>2^{24}=16\,777\,216.
+\end{equation}
+The Lean theorem \texttt{largeModulusFailsAtOrBelowTwoPow24} formalizes this
+argument. The three ML-DSA/Pulsar dimension pairs $(4,4)$, $(5,6)$, and
+$(7,8)$ all use $q=8\,380\,417<2^{23}$, so their direct instances cannot
+satisfy the hypothesis.
+
+This is a one-way applicability result. Passing $q>2^{24}$ is not sufficient:
+the actual $\theta_q$, $\omega$, Small-ratio, distribution, rounding, and
+success hypotheses remain. Conversely, failing the hypothesis removes this
+theorem's success guarantee; it does not prove that the algorithm cannot
+recover a key by another route. Corona's modulus clears only this weak
+necessary floor. Its rounded group-key equation and deployed dealerless-DKG
+transcript still require their own analysis.
+
+\section{Operational-cost and security interpretation}
+
+Paper~1 \S12.5 states that its rounded-sample failure-probability bound for
+the standardized parameter sets is vacuous. CIRG note~2 separately states
+that even $2^{1000}$ quantum operations would be far below the published
+attack's cost for ML-KEM-512 and ML-DSA-44 under assumptions favorable to the
+attacker. These are different resource statements: sampler dimension or
+explicit representation is not an operation count. CIRG's concrete comparison
+addresses the named NIST standards, not Corona.
+
+The proper deployment conclusion is therefore limited:
+\begin{itemize}[nosep]
+  \item no practical break follows from the reviewed construction;
+  \item direct application of Theorem~C to the FIPS~204 parameters is blocked
+        by its large-modulus hypothesis;
+  \item optimized algorithms, implicit representations, other attacks, and
+        concrete security levels require separate analysis;
+  \item threshold key generation, signing transcripts, implementation
+        conformance, side channels, and existing proof assumptions retain
+        their own assurance status.
+\end{itemize}
+
+\section{Network and chain scope}
+
+The arithmetic is chain-ID agnostic. The same review checklist applies to
+\textbf{LUX, ZOO, SPC, Hanzo, Pars, and Osage}, including their mainnet and
+testnet deployments. For each network, operators must verify the active
+certificate policy, parameter set, key era, and activation height before
+claiming that this source assessment matches production. This document does
+not assert any live mainnet policy.
+
+The same boundary applies across the canonical P/X/C/D/Q/Z/A/B/M/F chain
+roles: P-Chain validator/policy commitments; C-Chain EVM and X-Chain UTXO
+verification; D-Chain DEX/matching; Q-Chain threshold ceremonies;
+Z-Chain ML-DSA rollups; and the A/B/M/F commitments carried by the Quasar
+certificate subject. No wire-format or chain-ID change follows
+from this assessment. Groth16 setup assumptions, bridge and attestation
+policy, MPC custody, and FHE remain outside its scope.
+
+Strict Quasar combines Beam, Pulsar, and Corona. Pulsar and Corona share the
+Module-LWE family, so they are not family-disjoint hedges. Standalone FIPS~205
+SLH-DSA signatures are hash-based and outside this Module-LWE result. Beam
+remains a classical leg, not an independent post-quantum assumption.
+
+\textbf{Magnetar readiness is not claimed.} Magnetar's own assurance inventory
+reports no mechanized proof of any threshold property, a research-only THBS-SE
+path, robust dealerless DKG not delivered, and open external-audit and
+cross-implementation checks. The standalone per-validator wrapper has a much
+narrower tested correctness claim. Accordingly, this assessment does not
+recommend or activate a Magnetar-based upgrade and does not present Polaris
+Max as a completed mitigation.
+
+\section{Reproduction and trusted base}
+
+From \texttt{luxfi/proofs/lean}, run:
+\begin{verbatim}
+lake build
+\end{verbatim}
+The new files introduce no project-specific axioms and no unproved goals.
+The sampler-rank premise and theorem applicability are supplied by the cited
+paper; Lean checks the concrete arithmetic and the conditional encoding
+bound. Agreement between the Lean models and the Go parameter and policy
+sources is maintained by explicit source references, not by an automated
+implementation extraction.
+
+\begin{thebibliography}{9}
+\bibitem{paper1}
+Anthropic formal-math, Paper~1,
+\texttt{01-quasi-polynomial-quantum-algorithms.pdf}, pinned commit
+\texttt{487d55985d80f85f6b749248c513ec43eae38336}.
+\url{https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf}
+
+\bibitem{cirg}
+Cryptography Research Group (CIRG), initial assessment, statement~1, note~2.
+\url{https://cirg.org/statements/1/#fn2}
+
+\bibitem{fips203}
+NIST, FIPS~203: Module-Lattice-Based Key-Encapsulation Mechanism Standard.
+\url{https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf}
+
+\bibitem{fips204}
+NIST, FIPS~204: Module-Lattice-Based Digital Signature Standard.
+\url{https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf}
+
+\bibitem{fips205}
+NIST, FIPS~205: Stateless Hash-Based Digital Signature Standard.
+\url{https://csrc.nist.gov/pubs/fips/205/final}
+
+\bibitem{luxproofs}
+Lux, formal verification artifacts: \texttt{Crypto.MLWE2026} and
+\texttt{Crypto.MLWE2026Modulus}.
+\url{https://github.com/luxfi/proofs}
+
+\bibitem{pulsarparams}
+Lux, Pulsar parameter sets, \texttt{pkg/pulsar/params.go}.
+\url{https://github.com/luxfi/pulsar}
+
+\bibitem{coronaparams}
+Lux, Corona parameter sets and public-key generation,
+\texttt{sign/config.go} and \texttt{sign/sign.go}.
+\url{https://github.com/luxfi/corona}
+
+\bibitem{quasarpolicy}
+Lux, Quasar evidence policy and certificate verification,
+\texttt{protocol/quasar/cert\_policy\_table.go} and
+\texttt{consensus\_cert.go}.
+\url{https://github.com/luxfi/consensus}
+\end{thebibliography}
+
+\end{document}

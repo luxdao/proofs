@@ -11,6 +11,7 @@ export interface ProofConfig {
   theoremCount: number
   sourceUrl: string
   githubUrl: string
+  pdfUrl?: string
   date: string
   authors: string[]
   tags: string[]
@@ -41,6 +42,22 @@ export const siteConfig: SiteConfig = {
   accentColor: '#E67E22',
   logo: '/logos/lux-logo.svg',
   proofs: [
+    {
+      id: 'module-lwe-2026-assessment',
+      title: 'Module-LWE Quantum-Algorithm Assessment',
+      subtitle: 'Sampler Rank and Theorem C Applicability',
+      abstract: 'Machine-checked ML-KEM-512 rank arithmetic and the necessary large-modulus bound for ML-DSA/Pulsar, with explicit Corona and all-network assurance limits. Magnetar readiness is not claimed.',
+      tool: 'lean4',
+      status: 'proved',
+      theoremCount: 17,
+      sourceUrl: 'https://github.com/luxfi/proofs/blob/main/lean/Crypto/MLWE2026.lean',
+      githubUrl: 'https://github.com/luxfi/proofs',
+      pdfUrl: '/pdfs/module-lwe-2026-assessment.pdf',
+      date: '2026-11-30',
+      authors: ['Lux Research'],
+      tags: ['Module-LWE', 'ML-KEM', 'ML-DSA', 'Quasar', 'Pulsar', 'Corona'],
+      relatedPapers: ['Module-LWE Assessment'],
+    },
     // --- Lean 4 Consensus Proofs ---
     {
       id: 'bft-safety',

@@ -41,6 +41,8 @@ count is what separates an assumption from a result, so it is the status.
 | BFT quorum intersection | `lean/Consensus/BFT.lean` | 0 | 5 | Proved, no axioms |
 | Quasar modes | `lean/Consensus/Quasar.lean` | 0 | 11 | Proved, no axioms |
 | ML-DSA boundary clearance | `lean/Crypto/Pulsar/BoundaryClearance.lean` | 1 | 16 | Proved; real hint arithmetic |
+| 2026 Module-LWE arithmetic | `lean/Crypto/MLWE2026.lean`, `lean/Crypto/MLWE2026Modulus.lean` | 0 | 17 | Proved; the paper supplies the rank and applicability premises |
+| Quasar epoch policy upgrade | `lean/Quasar/CapabilityUpgrade.lean` | 0 | 5 | Abstract model only; no Magnetar implementation or production-readiness claim |
 | Shamir scaling | `lean/Crypto/Pulsar/Shamir.lean` | 1 | 5 | Proved (algebraic) + empirical (Go tests) |
 | Quasar triple defence | `lean/Quasar/Consensus.lean` | 7 | 17 | Modus tollens against 3 hardness axioms, relative to certificate provenance |
 | Strict-PQ profile gate | `lean/StrictE2EPQ/Profile.lean` | 0 | 5 | Proved, no axioms; wire bytes checked against the Go tables, not commented |
@@ -99,8 +101,9 @@ across two families (lattice + pairing):
 - **Pulsar / ML-DSA-65 FIPS 204** (Module-LWE + Module-SIS, post-quantum)
 
 Note: Corona and Pulsar/ML-DSA are BOTH Module-LWE — their diversity is
-parameter-regime / codebase, not family-disjoint. Magnetar (SLH-DSA /
-hash) is the only true cross-family signature leg.
+parameter-regime / codebase, not family-disjoint. Standalone SLH-DSA /
+Magnetar is the cross-family primitive, but its threshold/proof track is open;
+this is not a production-readiness claim.
 
 Theorems:
 - `triple_requires_all`: all three layers must reach quorum

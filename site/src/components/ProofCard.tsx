@@ -71,6 +71,17 @@ export function ProofCard({ proof }: ProofCardProps) {
         </div>
 
         <div className="flex gap-2 pt-3 border-t border-border/40">
+          {proof.pdfUrl && (
+            <a
+              href={proof.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-foreground text-background rounded-md hover:bg-foreground/90 transition-colors"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              PDF
+            </a>
+          )}
           <a
             href={proof.sourceUrl}
             target="_blank"

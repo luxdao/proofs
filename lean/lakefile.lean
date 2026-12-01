@@ -48,6 +48,8 @@ lean_lib Crypto where
     `Crypto.DEKDerivation,
     `Crypto.FROST,
     `Crypto.Corona,
+    `Crypto.MLWE2026,
+    `Crypto.MLWE2026Modulus,
     `Crypto.MLDSA,
     `Crypto.Hybrid,
     `Crypto.SLHDSA,
@@ -195,7 +197,8 @@ lean_lib GPU where
 lean_lib Quasar where
   srcDir := "."
   roots := #[
-    `Quasar.Consensus
+    `Quasar.Consensus,
+    `Quasar.CapabilityUpgrade
   ]
 
 @[default_target]
