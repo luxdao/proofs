@@ -7,8 +7,8 @@
   key-value databases to S3-compatible storage.
 
   Maps to:
-  - luxfi/zapdb: Replicator (incremental backup + snapshot)
-  - luxfi/age: backup encryption
+  - lux.network/zapdb: Replicator (incremental backup + snapshot)
+  - lux.network/age: backup encryption
 
   Properties:
   - Completeness: all key versions eventually replicate

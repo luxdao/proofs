@@ -12,9 +12,9 @@
   identifiable abort).
 
   Maps to:
-  - luxfi/corona/threshold/threshold.go: Verify, GenerateKeys, Signer
-  - luxfi/corona/sign/sign.go: Verify, Sign{Round1,Round2,Finalize}
-  - luxfi/precompile/corona/contract.go: precompile dispatch
+  - lux.network/corona/threshold/threshold.go: Verify, GenerateKeys, Signer
+  - lux.network/corona/sign/sign.go: Verify, Sign{Round1,Round2,Finalize}
+  - lux.network/precompile/corona/contract.go: precompile dispatch
   - precompiles ICoronaThreshold.sol: interface
 
   Canonical parameter set (Ringtail/corona `sign/config.go`,

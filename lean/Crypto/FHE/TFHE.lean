@@ -5,7 +5,7 @@
   confidential compute layer.
 
   Maps to:
-  - luxfi/fhe: TFHE library (Go reference)
+  - lux.network/fhe: TFHE library (Go reference)
   - luxcpp/crypto/fhe: TFHE library (C++ production)
   - lux/threshold/protocols/tfhe: threshold TFHE orchestration
 
@@ -32,7 +32,7 @@ import Mathlib.Tactic
 namespace Crypto.FHE.TFHE
 
 /-- TFHE parameter set identifier (PN10QP27 / PN11QP54 / PN9QP28_STD128 /
-    PN9QP27_STD128Q). Concrete tuples live in luxfi/fhe/fhe.go. -/
+    PN9QP27_STD128Q). Concrete tuples live in lux.network/fhe/fhe.go. -/
 inductive ParamSet where
   | PN10QP27
   | PN11QP54

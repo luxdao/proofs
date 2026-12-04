@@ -38,7 +38,7 @@ Formal Statement of the End-to-End Post-Quantum Profile}
 \begin{abstract}
 This note carries the formal soundness statement for the
 \texttt{LUX\_STRICT\_E2E\_PQ} profile defined in
-\texttt{luxfi/papers/lp-stricte2epq}. We state the four soundness claims (1)
+\texttt{lux.network/papers/lp-stricte2epq}. We state the four soundness claims (1)
 ML-DSA-65 transaction authorisation, (2) SHA3-384 Merkle inclusion in the
 Z-Chain registry, (3) collision-resistance of the Q-Chain
 \texttt{ComputeRoundDigest}, and (4) Pulsar finality under Module-LWE. The
@@ -52,7 +52,7 @@ machine-checked counterparts live in Lean 4 (\texttt{StrictE2EPQ/}), TLA+
 \begin{definition}[Locked profile]
 \label{def:locked}
 A \emph{locked profile} is a \texttt{ChainSecurityProfile} (the Go struct
-at \texttt{luxfi/consensus/config/security\_profile.go:244}) such that:
+at \texttt{lux.network/consensus/config/security\_profile.go:244}) such that:
 \begin{enumerate}[leftmargin=2em,nosep]
   \item Every enum field is non-zero (zero-value-invalid).
   \item \texttt{Validate} accepts it.
@@ -92,7 +92,7 @@ A locked profile $P$ is \emph{strict-PQ} iff:
 \begin{remark}
 The strict-PQ profile is unique up to the choice of
 \texttt{HighValueSchemeID} ($65$ or $87$). The production canonical at
-\texttt{luxfi/consensus@12097034} pins
+\texttt{lux.network/consensus@12097034} pins
 \texttt{ProfileLuxStrictPQ} with \texttt{HighValueSchemeID = Pulsar-87}
 and golden digest \texttt{93efd103\ldots323bfcd0}.
 \end{remark}
@@ -151,7 +151,7 @@ to Merkle collision-resistance is standard.
 \label{thm:zchain-inclusion}
 Let $P$ be a strict-PQ profile. Let $\rho$ be a \texttt{MerkleProof}
 accepted by \texttt{VerifyAuthPassed}$(P, \texttt{root}, \texttt{leaf},
-\rho)$ (\texttt{luxfi/consensus/protocol/zchain/registry/auth\_proof.go:118}).
+\rho)$ (\texttt{lux.network/consensus/protocol/zchain/registry/auth\_proof.go:118}).
 Then the \texttt{leaf} hash was committed in the Merkle tree
 identified by \texttt{root} via the path $\rho$.
 
@@ -254,7 +254,7 @@ ML-DSA-65 (EUF-CMA / M-LWE), Pulsar-65 (M-LWE), cSHAKE256
     theorem (Section~\ref{thm:e2e-coverage}).
   \item \texttt{tla/StrictPQProfile.tla} carries the TLA+ state machine.
   \item \texttt{property/strict\_pq\_test.go} carries the Go property
-    tests against \texttt{luxfi/consensus}.
+    tests against \texttt{lux.network/consensus}.
 \end{itemize}
 
 \bibliographystyle{plain}

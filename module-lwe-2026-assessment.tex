@@ -42,7 +42,7 @@ bibliography (\S12.5, Theorem~11.14(b), Corollary~12.2, Theorem~C, and
 Remark~23.9), the
 CIRG initial assessment, FIPS~203/204/205, and the Lux parameter and policy
 sources cited below. The Lean artifacts are \texttt{Crypto.MLWE2026} and
-\texttt{Crypto.MLWE2026Modulus} in \texttt{luxfi/proofs}.
+\texttt{Crypto.MLWE2026Modulus} in \texttt{lux.network/proofs}.
 
 The conclusion is deliberately narrow: \textbf{the published construction
 does not establish a practical break of ML-KEM, ML-DSA, Pulsar, Corona, or
@@ -204,7 +204,7 @@ Max as a completed mitigation.
 
 \section{Reproduction and trusted base}
 
-From \texttt{luxfi/proofs/lean}, run:
+From \texttt{lux.network/proofs/lean}, run:
 \begin{verbatim}
 lake build
 \end{verbatim}
@@ -241,22 +241,22 @@ NIST, FIPS~205: Stateless Hash-Based Digital Signature Standard.
 \bibitem{luxproofs}
 Lux, formal verification artifacts: \texttt{Crypto.MLWE2026} and
 \texttt{Crypto.MLWE2026Modulus}.
-\url{https://github.com/luxfi/proofs}
+\url{https://github.com/luxdao/proofs}
 
 \bibitem{pulsarparams}
 Lux, Pulsar parameter sets, \texttt{pkg/pulsar/params.go}.
-\url{https://github.com/luxfi/pulsar}
+\url{https://github.com/luxdao/pulsar}
 
 \bibitem{coronaparams}
 Lux, Corona parameter sets and public-key generation,
 \texttt{sign/config.go} and \texttt{sign/sign.go}.
-\url{https://github.com/luxfi/corona}
+\url{https://github.com/luxdao/corona}
 
 \bibitem{quasarpolicy}
 Lux, Quasar evidence policy and certificate verification,
 \texttt{protocol/quasar/cert\_policy\_table.go} and
 \texttt{consensus\_cert.go}.
-\url{https://github.com/luxfi/consensus}
+\url{https://github.com/luxdao/consensus}
 \end{thebibliography}
 
 \end{document}

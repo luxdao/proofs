@@ -5,7 +5,7 @@
   Smaller proofs than Merkle (O(log n) → O(1) per element).
 
   Maps to:
-  - luxfi/crypto/verkle: Go implementation
+  - lux.network/crypto/verkle: Go implementation
   - lux/node: state commitment
 
   Properties:

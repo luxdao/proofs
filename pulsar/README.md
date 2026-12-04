@@ -17,7 +17,7 @@ regime; not FIPS-byte-equal). Each file is included from
 
 The Corona proofs (Module-LWE, Ringtail-derived parameter regime,
 module dims M=8/N=7 over R_q = Z_q[X]/(X^256+1), q 48-bit) live with
-the `lean/Crypto/Corona/` tree and `luxfi/corona`. Do not confuse the
+the `lean/Crypto/Corona/` tree and `lux.network/corona`. Do not confuse the
 two: Corona has its own large parameter set and verifier and is not
 FIPS-byte-equal; Pulsar (this directory) operates over R_q^k at the
 FIPS 204 ML-DSA-65 parameters and verifies under the FIPS 204 verifier

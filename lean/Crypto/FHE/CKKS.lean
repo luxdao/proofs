@@ -5,7 +5,7 @@
   Used for ML inference on encrypted data.
 
   Maps to:
-  - luxfi/fhe: CKKS operations
+  - lux.network/fhe: CKKS operations
   - lux/papers/fhe/ml-privacy: private ML inference
 
   Properties:

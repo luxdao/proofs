@@ -8,8 +8,8 @@
   Based on CRYSTALS-Kyber (Module-LWE).
 
   Maps to:
-  - luxfi/crypto: mlkem package (FIPS 203 wrapper around circl)
-  - luxfi/crypto: xwing package (X-Wing hybrid integration)
+  - lux.network/crypto: mlkem package (FIPS 203 wrapper around circl)
+  - lux.network/crypto: xwing package (X-Wing hybrid integration)
   - lux/pulsar: identity stage (KEM-wrapped envelope binding)
   - Quasar consensus: quantum-safe channel establishment
 

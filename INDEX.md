@@ -229,17 +229,17 @@ Run: `cd property && GOWORK=off go test ./...`
 Not every proof artifact lives in this repo. Each PQ primitive keeps
 its own self-contained EasyCrypt theories, Jasmin sources, and proof
 artifacts in its canonical repo (post 2026-05-18 consolidation: the
-pulsar-mptc submission framework was merged into luxfi/pulsar):
+pulsar-mptc submission framework was merged into lux.network/pulsar):
 
 | Primitive | Repo | EC + Jasmin location |
 |---|---|---|
-| **Pulsar** (M-LWE) | `luxfi/pulsar` | `proofs/easycrypt/` + `jasmin/` + `proofs/lean-easycrypt-bridge.md` |
-| **Corona** (M-LWE, Ringtail fork) | `luxfi/corona` | `proofs/easycrypt/` + `jasmin/` (in flight) |
-| **Magnetar** (SLH-DSA) | `luxfi/magnetar` | `proofs/easycrypt/` + `jasmin/` (in flight) |
-| **P3Q** (EVM precompile) | `luxfi/precompile/p3q` | `proofs/easycrypt/` + `jasmin/` (in flight) |
-| **FROST / CGGMP21 / BLS-threshold** | `luxfi/threshold/protocols/{frost,cmp,bls}/` | `proofs/easycrypt/` + `jasmin/` (in flight) |
-| **TFHE** | `luxfi/fhe` | `proofs/easycrypt/` + `jasmin/` (in flight) |
-| **ML-KEM** | `luxfi/crypto/mlkem` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **Pulsar** (M-LWE) | `lux.network/pulsar` | `proofs/easycrypt/` + `jasmin/` + `proofs/lean-easycrypt-bridge.md` |
+| **Corona** (M-LWE, Ringtail fork) | `lux.network/corona` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **Magnetar** (SLH-DSA) | `lux.network/magnetar` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **P3Q** (EVM precompile) | `lux.network/precompile/p3q` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **FROST / CGGMP21 / BLS-threshold** | `lux.network/threshold/protocols/{frost,cmp,bls}/` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **TFHE** | `lux.network/fhe` | `proofs/easycrypt/` + `jasmin/` (in flight) |
+| **ML-KEM** | `lux.network/crypto/mlkem` | `proofs/easycrypt/` + `jasmin/` (in flight) |
 
 Each per-repo `scripts/check-high-assurance.sh` orchestrates the EC +
 Lean bridge + Jasmin CT gates for that primitive.

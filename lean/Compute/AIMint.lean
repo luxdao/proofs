@@ -4,7 +4,7 @@
   work proof mints its reward AT MOST ONCE (replay prevention), and a single
   step never mints more than that proof's reward (no per-proof inflation).
   Maps to:
-  - luxfi/precompile/ai/ai_mining.go : spentSet, IsSpent / MarkSpent, CalculateReward
+  - lux.network/precompile/ai/ai_mining.go : spentSet, IsSpent / MarkSpent, CalculateReward
   - HIP-0096 (anti-gaming / replay prevention), HIP-0001 ($AI supply)
 
   Self-contained: depends only on Lean 4 core (no Mathlib), so it compiles

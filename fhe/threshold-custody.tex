@@ -58,12 +58,12 @@ time does not satisfy it.
 \begin{theorem}[Custody of the deployed wiring]
 \label{thm:tfhe-mchain-custody}
 Let $\Pi_{\mathrm{MPC}}$ be the threshold-FHE lane as deployed: the scheme
-$\mathsf{tfhe}$ of \texttt{github.com/luxfi/threshold/protocols/tfhe} ---
+$\mathsf{tfhe}$ of \texttt{lux.network/threshold/protocols/tfhe} ---
 dealerless key generation (\texttt{keygen.go}), the partial-decrypt
 kernel (\texttt{partial.go}) and the committee layer
 (\texttt{committee.go}, \texttt{decrypt.go}) --- driven across nodes by
-\texttt{luxfi/mpc/pkg/mpc/tfhe\_session.go} and consumed by the encrypted-policy
-gate \texttt{luxfi/mpc/pkg/policy/fhe\_threshold\_decryptor.go}. Then
+\texttt{lux.network/mpc/pkg/mpc/tfhe\_session.go} and consumed by the encrypted-policy
+gate \texttt{lux.network/mpc/pkg/policy/fhe\_threshold\_decryptor.go}. Then
 $\Pi_{\mathrm{MPC}}$ has $t$-custody in the sense of
 Definition~\ref{def:tfhe-custody}, under
 \begin{enumerate}[nosep]
@@ -141,7 +141,7 @@ Three code-level facts carry the hypotheses of
 Theorem~\ref{thm:tfhe-mchain-custody}, each checked mechanically rather than
 by review:
 \begin{enumerate}[nosep]
-  \item \textbf{No whole key is generated.} \texttt{luxfi/fhe} ships whole-key
+  \item \textbf{No whole key is generated.} \texttt{lux.network/fhe} ships whole-key
         generators ($\mathsf{GenKeyPair}$, $\mathsf{GenSecretKey}$), a
         trusted-dealer split ($\mathsf{Split}$, retained only as a
         known-answer oracle), single-party decryptors and secret-key
@@ -149,8 +149,8 @@ by review:
         \texttt{go/ast} gate $\mathsf{TestGate}$
         scans every non-test file of \texttt{protocols/tfhe}; on the wiring
         side $\mathsf{TestNoWholeKeyInThresholdFHESource}$ scans
-        \texttt{luxfi/mpc/pkg/mpc/tfhe*.go} and
-        \texttt{luxfi/mpc/pkg/policy/fhe\_threshold*.go}. Each has a paired
+        \texttt{lux.network/mpc/pkg/mpc/tfhe*.go} and
+        \texttt{lux.network/mpc/pkg/policy/fhe\_threshold*.go}. Each has a paired
         negative control showing it flags an injected violation.
   \item \textbf{No whole key crosses a process boundary.} The ceremony's wire
         types ($\mathsf{tfhePublicShare}$, $\mathsf{tfheSubShare}$), the
@@ -180,13 +180,13 @@ its view is not simulatable without $s$.
 
 It is worth stating as a counterexample because it is the shape of failure that
 correctness testing cannot see. A round-trip test over that construction
-passed. It was removed from \texttt{github.com/luxfi/threshold} for that
+passed. It was removed from \texttt{lux.network/threshold} for that
 reason, and the scheme described here now occupies the same import path.
 \end{remark}
 
 \begin{remark}[Why this scheme sits with the other threshold schemes]
 \label{rem:tfhe-with-the-others}
-$\mathsf{tfhe}$ lives in \texttt{luxfi/threshold} beside threshold ECDSA
+$\mathsf{tfhe}$ lives in \texttt{lux.network/threshold} beside threshold ECDSA
 (\texttt{protocols/cmp}, \texttt{protocols/doerner}), threshold Schnorr
 (\texttt{protocols/frost}), threshold BLS (\texttt{protocols/bls}) and the
 post-quantum threshold signatures (\texttt{protocols/corona},
@@ -211,7 +211,7 @@ Three distinct linear secret-sharing objects appear in this stack and are not
 interchangeable. Recording which is which is load-bearing, because the
 correctness of threshold decryption depends on the third and on nothing else.
 \begin{enumerate}[nosep]
-  \item \textbf{Curve-scalar LSS} (\texttt{luxfi/threshold/protocols/lss}).
+  \item \textbf{Curve-scalar LSS} (\texttt{lux.network/threshold/protocols/lss}).
         The field is an elliptic-curve group order, the Feldman commitments are
         curve points, reconstruction uses modular inverses. This is the sharing
         the threshold signature schemes use.
@@ -227,7 +227,7 @@ correctness of threshold decryption depends on the third and on nothing else.
         $|\sum_j \Lambda_j e_j'|$ inside the decoding budget and makes
         assumption~(3) of Theorem~\ref{thm:tfhe-mchain-custody} available.
   \item \textbf{A 2048-bit MODP commitment sharing}
-        (\texttt{luxfi/fhe/pkg/keycommit}). Shamir with exponentiation-based
+        (\texttt{lux.network/fhe/pkg/keycommit}). Shamir with exponentiation-based
         Feldman commitments over RFC~3526 Group~14, applied to the SHA-256
         commitment of a key's components. It shares a hash, so its shares
         cannot decrypt; it is a dealer-equivocation audit facility and is
@@ -395,7 +395,7 @@ Authentication does not substitute for it. The ceremony and decryption messages
 are Ed25519-signed on the session wire ($\mathsf{session.sendMsg}$ /
 $\mathsf{verifyInboundSignature}$), which establishes \emph{which} member sent a
 partial decryption and nothing about whether that member computed it honestly.
-Attestation of the host (\texttt{luxfi/mpc/cc/attest}) is a third, separate
+Attestation of the host (\texttt{lux.network/mpc/cc/attest}) is a third, separate
 property and likewise does not imply correct computation. The deployed integrity
 assumption is therefore: custody against any $t-1$ passive corruptions, and
 correctness of the recovered plaintext only when every member in the responding
@@ -431,7 +431,7 @@ Theorem~\ref{thm:tfhe-mchain-custody} covers and what the wallet path uses, but
 homomorphic \emph{evaluation} on ciphertexts under the collective key still
 requires an evaluation key produced outside the lane. Any deployment that
 expects the encrypted policy verdict of
-\texttt{luxfi/mpc/pkg/policy} to be computed homomorphically under the
+\texttt{lux.network/mpc/pkg/policy} to be computed homomorphically under the
 committee's collective key depends on that residual; the decryptor itself is
 correct for any ciphertext under the collective key, however produced.
 \end{remark}

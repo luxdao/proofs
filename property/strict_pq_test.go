@@ -14,10 +14,10 @@
 //   - Lean 4: ~/work/lux/proofs/lean/StrictE2EPQ/
 //
 // Go canonicals:
-//   - luxfi/consensus/config/security_profile.go:244
-//   - luxfi/consensus/protocol/auth/tx_envelope.go:108
-//   - luxfi/consensus/protocol/auth/permit.go:70
-//   - luxfi/consensus/protocol/zchain/registry/auth_proof.go:118
+//   - lux.network/consensus/config/security_profile.go:244
+//   - lux.network/consensus/protocol/auth/tx_envelope.go:108
+//   - lux.network/consensus/protocol/auth/permit.go:70
+//   - lux.network/consensus/protocol/zchain/registry/auth_proof.go:118
 package property
 
 import (
@@ -28,10 +28,10 @@ import (
 // ---------------------------------------------------------------------------
 // Abstract model of the strict-PQ profile.
 //
-// This file deliberately does NOT import luxfi/consensus directly; instead
+// This file deliberately does NOT import lux.network/consensus directly; instead
 // it re-derives the profile invariants from first principles, matching
 // the field layout in security_profile.go:244. The full integration test
-// lives in luxfi/consensus/config/security_profile_test.go.
+// lives in lux.network/consensus/config/security_profile_test.go.
 // ---------------------------------------------------------------------------
 
 // strictPQProfile is a value-level mirror of ChainSecurityProfile under

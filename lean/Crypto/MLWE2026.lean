@@ -6,8 +6,8 @@ Arithmetic for the initial filtration query in Anthropic Paper 1
 (Theorem 11.14(b), Corollary 12.2, and Remark 23.9). The paper supplies
 the sampler-rank bound. This file checks its concrete exponent.
 
-Maps to `luxfi/pulsar/pkg/pulsar/params.go` and
-`luxfi/corona/sign/config.go`.
+Maps to `lux.network/pulsar/pkg/pulsar/params.go` and
+`lux.network/corona/sign/config.go`.
 -/
 namespace Crypto.MLWE2026
 

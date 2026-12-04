@@ -62,7 +62,7 @@ the code it cites is maintained by hand.
 
 Where a model names a wire constant, it also carries that constant's byte and
 proves the value, so `lake build` catches the drift a stale comment hides.
-Three `luxfi/consensus` packages declare overlapping scheme-ID tables and they
+Three `lux.network/consensus` packages declare overlapping scheme-ID tables and they
 disagree: `pkg/wire/candidate.go:346-352` assigns Pulsar-M the 0x41/0x42/0x43
 bytes that `config/pq_mode.go:305-310` assigns to raw ML-DSA, while requiring
 the two tables to be identical; and byte 0x10 is `ContractAuthZChainProof`
@@ -70,12 +70,12 @@ the two tables to be identical; and byte 0x10 is `ContractAuthZChainProof`
 (classical) in `protocol/auth/scheme_ids.go:202`. `StrictE2EPQ/Profile.lean`
 follows `config` and `protocol/auth`, records the divergence on the enums it
 affects, and refuses any byte the two readings disagree about. Reconciling the
-Go tables is open work in `luxfi/consensus`, not here.
+Go tables is open work in `lux.network/consensus`, not here.
 
 - `lean/` — the models above. Files carry a `Maps to:` block naming the Go,
   Rust or Solidity source they model.
 - `tamarin/` — the auth-permit protocol, modelling
-  `luxfi/consensus/protocol/auth/permit.go`.
+  `lux.network/consensus/protocol/auth/permit.go`.
 - `halmos/` — Solidity invariants. The harnesses import `forge-std/Test.sol`
   only and re-state the contract logic inline, so they verify the restatement,
   not the deployed contract. `HalmosYieldVault.t.sol` says so in its own header.

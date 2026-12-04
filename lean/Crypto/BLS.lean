@@ -13,7 +13,7 @@
 
   Maps to:
   - quasar/bls.go: BLS struct, Aggregate, Verify
-  - luxfi/crypto/bls: Signature, PublicKey, AggregateSignatures
+  - lux.network/crypto/bls: Signature, PublicKey, AggregateSignatures
 
   Properties:
   - Aggregation soundness: aggregate verifies iff all individuals verify

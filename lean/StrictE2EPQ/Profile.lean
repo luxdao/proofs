@@ -2,7 +2,7 @@
   LUX_STRICT_E2E_PQ Profile Definition
 
   Models ChainSecurityProfile from
-  luxfi/consensus/config/security_profile.go:244.
+  lux.network/consensus/config/security_profile.go:244.
 
   The proposition `IsE2EPQ profile` is provable iff every Forbid* bit and
   every scheme field on `profile` matches strict-PQ values.
@@ -36,7 +36,7 @@ scheme is PQ-admissible, the predicates below take the intersection, so
 divergences are recorded on the enums they affect. -/
 
 /-- Signature scheme identifier. Mirrors `config.SigSchemeID`
-    (`luxfi/consensus/config/pq_mode.go:294`); constant table at
+    (`lux.network/consensus/config/pq_mode.go:294`); constant table at
     `pq_mode.go:297-310`. This is the declared type of the profile's
     IdentitySchemeID / FinalitySchemeID / HighValueSchemeID fields
     (`config/security_profile.go:286-297`).
@@ -256,7 +256,7 @@ inductive DRBGSchemeID where
 /-! ## ChainSecurityProfile -/
 
 /-- ChainSecurityProfile mirrors the Go struct at
-    `luxfi/consensus/config/security_profile.go:244`.
+    `lux.network/consensus/config/security_profile.go:244`.
     Aggregator lists (AllowedProofBackends, AllowedProofFormats) are
     modelled as `List ProofBackendID` to keep the proof tractable. -/
 structure ChainSecurityProfile where

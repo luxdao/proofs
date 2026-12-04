@@ -8,7 +8,7 @@ Theorem C's large-modulus condition at the standardized ML-DSA dimensions.
 The comparison gives the condition every advantage by allowing every
 weight and ideal-count factor at least one.
 
-Maps to `luxfi/pulsar/pkg/pulsar/params.go` and the HasLargeModulus
+Maps to `lux.network/pulsar/pkg/pulsar/params.go` and the HasLargeModulus
 definition in Anthropic's `lattices/PaperDefs/P01/PartTwo.lean`.
 -/
 namespace Crypto.MLWE2026

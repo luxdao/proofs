@@ -10,8 +10,8 @@
 
   Maps to:
   - lux/mpc: 2-of-3 wallet architecture
-  - luxfi/threshold/protocols/cmp: CGGMP21 signing
-  - luxfi/threshold/protocols/frost: FROST signing
+  - lux.network/threshold/protocols/cmp: CGGMP21 signing
+  - lux.network/threshold/protocols/frost: FROST signing
 
   Share distribution:
     s_1 = User device (iOS Keychain / Android Keystore)

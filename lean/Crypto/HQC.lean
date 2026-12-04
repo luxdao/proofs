@@ -16,8 +16,8 @@
     KEM stack:          ML-KEM (MLWE)   —               HQC (code)
 
   Maps to:
-  - luxfi/crypto: hqc package (KeyGen / Encapsulate / Decapsulate)
-  - luxfi/precompile: hqc precompile at 0x012208 (Encapsulate only)
+  - lux.network/crypto: hqc package (KeyGen / Encapsulate / Decapsulate)
+  - lux.network/precompile: hqc precompile at 0x012208 (Encapsulate only)
   - LP-0120 §4: family-disjoint KEM line of LP-4200 PQCrypto block
 
   Naming: HQC stands alone at 0x012208. The X25519 ∥ ML-KEM-768 ∥ HQC

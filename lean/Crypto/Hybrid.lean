@@ -10,7 +10,7 @@
   An attacker must break all three to forge — defense in depth.
 
   Maps to:
-  - luxfi/crypto: hybrid package
+  - lux.network/crypto: hybrid package
   - lux/node: validator identity keys
 
   Properties:

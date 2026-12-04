@@ -5,7 +5,7 @@ An epoch policy upgrade for Quasar finality. The epoch and the upgrade
 schedule come from finalized verifier state. Evidence predicates represent
 successful verification against that checkpoint and its validator set.
 
-Maps to `luxfi/consensus/protocol/quasar/consensus_cert.go` for required
+Maps to `lux.network/consensus/protocol/quasar/consensus_cert.go` for required
 evidence and `cert_policy_table.go` for Strict Quasar and Polaris Max.
 The finalized upgrade schedule is a model for activation. This file proves
 only list/policy arithmetic. It is not evidence that Magnetar's threshold

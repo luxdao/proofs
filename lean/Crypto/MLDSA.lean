@@ -8,7 +8,7 @@
 
   Maps to:
   - src/precompiles/mldsa/: Go implementation
-  - luxfi/crypto: ML-DSA package
+  - lux.network/crypto: ML-DSA package
 
   Properties:
   - Correctness: sign then verify always succeeds

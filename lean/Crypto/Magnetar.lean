@@ -9,8 +9,8 @@
   corpus does not add one.
 
   Maps to:
-  - luxfi/crypto:slhdsa (gpu.go: VerifyBatch / VerifyBatchGPU)
-  - luxfi/accel: LatticeOps.SLHDSAVerifyBatch (v1.1.0+)
+  - lux.network/crypto:slhdsa (gpu.go: VerifyBatch / VerifyBatchGPU)
+  - lux.network/accel: LatticeOps.SLHDSAVerifyBatch (v1.1.0+)
   - luxcpp/accel: GPU SLH-DSA batch kernels — Metal / CUDA / WGSL (v0.1.1+)
   - LP-0120 §4: Magnetar at precompile 0x012207 (MPC signing)
 -/

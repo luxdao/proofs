@@ -9,7 +9,7 @@
   Maps to:
   - hanzoai/replicate: WAL streaming sidecar
   - hanzoai/sqlite: per-principal CEK derivation
-  - luxfi/age: backup encryption
+  - lux.network/age: backup encryption
 
   Properties:
   - Completeness: all committed transactions eventually replicate

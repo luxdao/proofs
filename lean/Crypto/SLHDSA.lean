@@ -8,7 +8,7 @@
   Based on SPHINCS+ (stateless hash-based signatures).
 
   Maps to:
-  - luxfi/crypto: slhdsa package
+  - lux.network/crypto: slhdsa package
   - lux/node: validator hybrid identity (third signature)
 
   Properties:

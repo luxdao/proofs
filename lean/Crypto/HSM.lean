@@ -9,7 +9,7 @@
   Private keys never leave the HSM boundary.
 
   Maps to:
-  - luxfi/hsm: Cloud HSM integration (GCP Cloud KMS, AWS KMS)
+  - lux.network/hsm: Cloud HSM integration (GCP Cloud KMS, AWS KMS)
   - hanzoai/kms: Secrets management (uses HSM for master keys)
   - Cloud KMS keyrings: lux-{env}, liquidity-{env}, zoo-{env}
 

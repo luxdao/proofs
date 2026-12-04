@@ -11,8 +11,8 @@
   threshold key management (Vault.KeyIsolation).
 
   Maps to:
-  - luxfi/threshold/protocols/lss: Shamir sharing implementation
-  - luxfi/fhe: threshold decryption for TFHE ciphertexts
+  - lux.network/threshold/protocols/lss: Shamir sharing implementation
+  - lux.network/fhe: threshold decryption for TFHE ciphertexts
   - lux/mpc: threshold signing key shares
 
   Authors: Lux Research, Woo Bin

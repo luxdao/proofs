@@ -7,10 +7,10 @@
   hybrid recipients (ML-KEM-768 + X25519).
 
   Maps to:
-  - luxfi/age: age encryption library (v1.4.0+)
-  - luxfi/crypto/encryption: XWing recipient implementation
+  - lux.network/age: age encryption library (v1.4.0+)
+  - lux.network/crypto/encryption: XWing recipient implementation
   - hanzoai/replicate: backup encryption layer
-  - luxfi/zapdb: backup encryption layer
+  - lux.network/zapdb: backup encryption layer
 
   Properties:
   - Correctness: decrypt(encrypt(data, recipient), identity) = data
